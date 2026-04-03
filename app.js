@@ -11,7 +11,7 @@ function populate() {
 
     var choices = quiz.getQuestionIndex().choice;
 
-    for (i = 0; i < choices.length; i++) {
+    for (var i = 0; i < choices.length; i++) {
       var element = document.getElementById("choice" + i);
       element.innerHTML = choices[i];
       guess("btn" + i, choices[i]);
@@ -24,7 +24,7 @@ function showProgress() {
   var currentQuestionNumber = quiz.questionIndex + 1;
   var element = document.getElementById("progress");
   element.innerHTML =
-    "Quesion " + currentQuestionNumber + " of " + quiz.questions.length;
+    "Question " + currentQuestionNumber + " of " + quiz.questions.length;
 }
 
 function guess(id, guess) {
@@ -36,7 +36,7 @@ function guess(id, guess) {
 }
 function showScores() {
   var gameOverHtml = "<h1>Result</h1>";
-  gameOverHtml += "<h2 id='score'>Your Score is " + quiz.score + "</h2>";
+  gameOverHtml += "<h2 id='score'>Your Score is " + quiz.score + " out of " + quiz.questions.length + "</h2>";
   var element = document.getElementById("quiz");
 
   element.innerHTML = gameOverHtml;
@@ -45,7 +45,7 @@ function showScores() {
 var questions = [
   new Question(
     "Which is not An Object Oriented Programming Language ? ",
-    ["C", "C++", "Java", "C"],
+    ["C", "C++", "Java", "Python"],
     "C"
   ),
   new Question(
